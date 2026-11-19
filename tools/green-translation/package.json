@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "manifold-3d": "3.5.5",
+    "opentype.js": "1.3.4",
+    "three": "0.180.0"
+  }
+}
