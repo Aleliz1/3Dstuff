@@ -1,7 +1,9 @@
 # 3D Communication Symbols
 
-Polish translations of 3D communication symbols, with Polish lettering and
-Braille. The original English models come from
+This project aims to make 3D communication symbols available in many
+languages. Polish translations are currently available, with lettering and
+Braille in Polish, and contributions for additional languages are welcome.
+The original English models come from
 [Project Core's 3D Symbols](https://project-core.com/communication-systems/#tab-3dsymbols).
 
 The [Polish models](Polish/) are organised by print colour, just like the
@@ -69,6 +71,38 @@ English name and add `_pl`.
 | Yellow | [where](Polish/Yellow%20Symbols/where_v4_fixed_pl.stl) | gdzie | Translated (review pending) |
 | Yellow | [who](Polish/Yellow%20Symbols/who_v4_fixed_pl.stl) | kto | Translated (review pending) |
 | Yellow | [why](Polish/Yellow%20Symbols/why_v4_fixed_pl.stl) | dlaczego | Translated (review pending) |
+
+## Contributing a translation
+
+Anyone is welcome to contribute a translation into any language. Add a new
+top-level language folder that mirrors the
+[original English folder structure](Original%20English/) and uses the same
+print-colour folder names:
+
+- `Blue symbols/`
+- `Green Symbols/`
+- `Red Symbols/`
+- `White Symbols/`
+- `Yellow Symbols/`
+
+Place each translated STL in the matching colour folder and keep the English
+model key in the filename. Append an appropriate language code to the existing
+`v4_fixed` name, for example:
+
+```text
+Spanish/Blue symbols/all_v4_fixed_es.stl
+Polish/Red Symbols/go_v4_fixed_pl.stl
+```
+
+Keep the original model, dimensions, print orientation, recesses, and mounting
+features unchanged. Replace both the English lettering and English Braille,
+and include accurate lettering and Braille for the target language. Review
+every generated model in a slicer and, where possible, have a native reader
+with knowledge of the relevant Braille system check a test print.
+
+Please describe the language, translation choices, and review status in the
+pull request. Update the README model list and technical notes for the models
+you add.
 
 ## More information
 
