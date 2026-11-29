@@ -5,6 +5,8 @@ languages. Polish translations are currently available, with lettering and
 Braille in Polish, and contributions for additional languages are welcome.
 The original English models come from
 [Project Core's 3D Symbols](https://project-core.com/communication-systems/#tab-3dsymbols).
+As stated on the source page, the models are licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The [Polish models](Polish/) are organised by print colour, just like the
 [original English models](Original%20English/):
@@ -16,6 +18,12 @@ The [Polish models](Polish/) are organised by print colour, just like the
 
 The models still need slicer and tactile review. Inspect each model in a slicer
 and have a Polish Braille reader check a test print before use.
+Generated Braille geometry follows the dimensional ranges in
+[ISO 17049:2013](https://standards.iteh.ai/catalog/standards/iso/324db3ce-3b08-420c-af93-d12684a2e98c/iso-17049-2013);
+see [technical notes](TRANSLATION_NOTES.md#iso-170492013-braille-geometry).
+The `like`, `not`, and `go` models have been prepared as the priority European
+test-print set. Each one replaces the US English Braille geometry with the
+ISO 17049:2013-compatible Polish Braille layout.
 
 The existing `like` model has a known mesh issue and needs extra review before
 printing. The Braille on the existing `like` and `not` models has not been

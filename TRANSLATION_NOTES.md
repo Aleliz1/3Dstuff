@@ -11,6 +11,34 @@ Polish filenames retain the English model key and add `_pl`, for example
 
 ## Model details and checks
 
+### ISO 17049:2013 Braille geometry
+
+The applicable standard is [ISO 17049:2013](https://standards.iteh.ai/catalog/standards/iso/324db3ce-3b08-420c-af93-d12684a2e98c/iso-17049-2013),
+*Accessible design - Application of Braille on signage, equipment and
+appliances*. Its relevant ranges are:
+
+- vertical dot spacing: 2.2-2.8 mm
+- horizontal dot spacing: 2.0-2.8 mm
+- Braille cell spacing: 5.1-6.8 mm
+- line spacing: 10.0-15.0 mm
+- dot base diameter: 1.0-1.7 mm
+- perpendicular dot height: 0.3-0.7 mm; the standard recommends more than
+  0.5 mm for outdoor use and transport vehicles
+- dot profile: rounded, not flat or pointed
+
+The repository's current values remain the practical implementation baseline:
+
+- dot base diameter: 1.50 mm
+- dot height: 0.67 mm
+- horizontal dot spacing: 2.50 mm
+- horizontal Braille-cell pitch: 6.20 mm
+- standard sphere count and apex profile checked by ray sampling
+
+This geometry is used by the Blue, Green, Red, White, Yellow, and `go`
+generators. It defines the target mesh geometry; final tactile legibility also
+depends on slicer nozzle settings, material, print orientation, and real tactile
+review. All current chosen dimensions fall within the ISO ranges above.
+
 ### Blue models: wording and checks
 
 The approved Polish labels are uppercase in the recessed lettering; Braille is
@@ -264,6 +292,20 @@ correct lettering, correct Braille, or printability.
 triangles. They were not altered in this organisational batch. Review the mesh
 in a slicer or mesh-validation tool before printing; this is separate from its
 user-confirmed translation status.
+
+**First-print geometry check:** `like`, `not`, and `go` now use rounded
+Braille dots within the ISO 17049:2013 dimensional ranges:
+
+| Model | Braille dots | Dot spacing | Cell pitch | Dot height | Mesh check |
+| --- | ---: | --- | --- | --- | --- |
+| like | 13 | 2.50 mm | 6.20 mm | 0.67 mm | 0 non-manifold edges |
+| not | 8 | 2.50 mm | 6.20 mm | 0.66-0.68 mm | 0 non-manifold edges |
+| go | 8 | 2.50 mm | 6.20 mm | 0.67 mm | 0 non-manifold edges |
+
+These first-print models retain their Polish lettering and Braille, replace the
+US English source geometry, and keep the original symbol, dimensions, and model
+orientation. Final printability and tactile readability still require slicer
+review and a Polish Braille reader test print.
 
 ### Resume instructions
 

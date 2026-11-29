@@ -1,7 +1,16 @@
 import opentype from 'opentype.js';
 import * as THREE from 'three';
 import ManifoldModule from 'manifold-3d';
-const font=opentype.loadSync('C:\\Windows\\Fonts\\arial.ttf');
+import fs from 'node:fs';
+const fontCandidates=[
+  process.env.ARIAL_TTF,
+  'C:\\Windows\\Fonts\\arial.ttf',
+  '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+  '/usr/share/fonts/dejavu/DejaVuSans.ttf',
+];
+const fontPath=fontCandidates.find(candidate=>candidate&&fs.existsSync(candidate));
+if(!fontPath) throw new Error('No TrueType font found for lettering');
+const font=opentype.loadSync(fontPath);
 const label=process.argv[2];
 const path=new THREE.ShapePath();
 for(const c of font.getPath(label,0,0,8).commands) {

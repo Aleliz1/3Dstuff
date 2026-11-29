@@ -404,7 +404,7 @@ def add_recessed_text(bm, boundary, world_shapes, surface, floor, patch_polygon)
         for island in top_rings[1:]:
             mesh.triangulate(bm, island, [], True)
         mesh.triangulate(bm, bottom_rings[0], bottom_rings[1:], True)
-    mesh.triangulate(bm, boundary, outer_rings, True, patch_polygon, 0.01)
+    mesh.triangulate(bm, boundary, outer_rings, True, False, 0.01)
 
 
 def find_source_braille(bm, name, spec):
@@ -597,6 +597,7 @@ def convert(name, output_directory):
         lambda boundary: add_recessed_text(
             bm, boundary, text_shapes, spec["surface"], spec["floor"], text_patch["polygon"],
         ),
+        spec.get("surface_tolerance", 0.1),
     )
 
     source_dots = find_source_braille(bm, name, spec)

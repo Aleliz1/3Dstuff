@@ -133,8 +133,11 @@ def lettering(bm, boundary):
 
 
 def braille(bm, boundary):
-    radius = math.sqrt(0.85 ** 2 - 0.18 ** 2)
-    theta = math.acos(0.18 / 0.85)
+    dot_radius = 0.75
+    dot_height = 0.67
+    radius = math.sqrt(dot_radius ** 2 - (dot_radius - dot_height) ** 2)
+    center_z = SURFACE + dot_height - dot_radius
+    theta = math.acos((SURFACE - center_z) / dot_radius)
     holes = []
     for cell, dots in enumerate(BRAILLE_CELLS):
         for dot in dots:
@@ -146,12 +149,12 @@ def braille(bm, boundary):
             for step in range(1, 8):
                 angle = theta * (1 - step / 8)
                 ring = mesh.circle(
-                    bm, x, y, SURFACE - 0.18 + 0.85 * math.cos(angle),
-                    0.85 * math.sin(angle),
+                    bm, x, y, center_z + dot_radius * math.cos(angle),
+                    dot_radius * math.sin(angle),
                 )
                 mesh.walls(bm, previous, ring)
                 previous = ring
-            apex = bm.verts.new((x, y, SURFACE + 0.67))
+            apex = bm.verts.new((x, y, SURFACE + dot_height))
             for i in range(len(previous)):
                 bm.faces.new((previous[i], previous[(i + 1) % len(previous)], apex))
     mesh.triangulate(bm, boundary, holes, True, BRAILLE_POLYGON)

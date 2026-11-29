@@ -198,8 +198,11 @@ def cut_patch(bm, bounds, cutoff, surface):
     return ring
 
 def add_braille(bm, boundary, cells, surface):
-    base_radius=math.sqrt(0.85**2-0.18**2)
-    theta=math.acos(0.18/0.85)
+    dot_radius=0.75
+    dot_height=0.67
+    base_radius=math.sqrt(dot_radius**2-(dot_radius-dot_height)**2)
+    center_z=surface+dot_height-dot_radius
+    theta=math.acos((surface-center_z)/dot_radius)
     start=-(6.2*(len(cells)-1)+2.5)/2
     holes=[]
     for i,dots in enumerate(cells):
@@ -211,10 +214,10 @@ def add_braille(bm, boundary, cells, surface):
             prior=first
             for step in range(1,8):
                 angle=theta*(1-step/8)
-                ring=circle(bm,x,y,surface-0.18+0.85*math.cos(angle),0.85*math.sin(angle))
+                ring=circle(bm,x,y,center_z+dot_radius*math.cos(angle),dot_radius*math.sin(angle))
                 walls(bm,prior,ring)
                 prior=ring
-            apex=bm.verts.new((x,y,surface+0.67))
+            apex=bm.verts.new((x,y,surface+dot_height))
             for j in range(len(prior)):
                 bm.faces.new((prior[j],prior[(j+1)%len(prior)],apex))
     triangulate(bm,boundary,holes,True,True)

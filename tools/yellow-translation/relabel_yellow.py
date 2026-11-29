@@ -65,28 +65,31 @@ specs = {
 
 SURFACE = 19.95
 DOT_STEP = 2.5
-CELL_STEP = 5.0
+CELL_STEP = 6.2
+LINE_STEP = 10.0
 BRAILLE_BASE_X = 13.0
+LINE_CELLS = 4
 DOT_RADIUS = 0.75
 DOT_HEIGHT = 0.67
 DOT_SEGMENTS = 32
 BRAILLE_REGION_CORNERS = (
     (12.0, -15.0),
-    (19.0, -15.0),
-    (19.0, 15.0),
+    (31.6, -15.0),
+    (31.6, 15.0),
     (12.0, 15.0),
 )
 
 
 def braille_centers(cells):
-    span = CELL_STEP * (len(cells) - 1) + DOT_STEP
-    first_cell = span / 2
     centers = []
     for index, dots in enumerate(cells):
-        cell_top = first_cell - index * CELL_STEP
+        row = index // LINE_CELLS
+        column = index % LINE_CELLS
+        cell_left = BRAILLE_BASE_X + column * CELL_STEP
+        cell_top = 7.5 - row * LINE_STEP
         for dot in dots:
             centers.append((
-                BRAILLE_BASE_X + ((dot - 1) % 3) * DOT_STEP,
+                cell_left + (DOT_STEP if dot >= 4 else 0),
                 cell_top - (DOT_STEP if dot >= 4 else 0),
             ))
     return centers
@@ -95,13 +98,14 @@ def braille_centers(cells):
 def add_braille_dots(bm, boundary, cells, patch_polygon):
     radius = math.sqrt(DOT_RADIUS ** 2 - (DOT_RADIUS - DOT_HEIGHT) ** 2)
     center_z = SURFACE + DOT_HEIGHT - DOT_RADIUS
-    span = CELL_STEP * (len(cells) - 1) + DOT_STEP
-    first_cell = span / 2
     holes = []
     for index, dots in enumerate(cells):
-        cell_top = first_cell - index * CELL_STEP
+        row = index // LINE_CELLS
+        column = index % LINE_CELLS
+        cell_left = BRAILLE_BASE_X + column * CELL_STEP
+        cell_top = 7.5 - row * LINE_STEP
         for dot in dots:
-            x = BRAILLE_BASE_X + ((dot - 1) % 3) * DOT_STEP
+            x = cell_left + (DOT_STEP if dot >= 4 else 0)
             y = cell_top - (DOT_STEP if dot >= 4 else 0)
             first = common.mesh.circle(bm, x, y, SURFACE, radius, DOT_SEGMENTS)
             holes.append(first)
@@ -126,7 +130,7 @@ def add_braille_dots(bm, boundary, cells, patch_polygon):
                     previous[(side + 1) % len(previous)],
                     apex,
                 ))
-    common.mesh.triangulate(bm, boundary, holes, True, patch_polygon, 0.01)
+    common.mesh.triangulate(bm, boundary, holes, True, False, 0.01)
 
 
 def bounds(bm):
@@ -170,7 +174,7 @@ def convert(name, output_directory):
             "surface": SURFACE,
             "x_offset": 0.0,
             "text_x_bounds": (-30, 0),
-            "text_y_bounds": (-30, 0),
+            "text_y_bounds": (-30, 30),
         },
     )
     text_shapes, text_scale = common.place_text_shapes(
